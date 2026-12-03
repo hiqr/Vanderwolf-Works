@@ -77,6 +77,15 @@ header {
 .hero-left {
   min-height: inherit;
   background: #fff;
+  display: grid;
+  place-items: center;
+}
+
+.hero-art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .hero-right {
@@ -166,7 +175,7 @@ header {
 }
 
 #searchInput::placeholder {
-  color: transparent;
+  color: #666;
 }
 
 .search-icon {
@@ -263,6 +272,8 @@ header {
   aspect-ratio: 1.58 / 1;
   border-radius: 12px;
   background: var(--placeholder);
+  display: block;
+  object-fit: cover;
 }
 
 .art-card h3 {
@@ -357,6 +368,7 @@ header {
   grid-row: 2;
   z-index: 1;
   display: flex;
+  width: 83%;
   align-items: center;
   gap: clamp(10px, 2vw, 18px);
   padding: 0 8%;
@@ -389,7 +401,13 @@ header {
 .pricing-right {
   grid-column: 2;
   grid-row: 1 / span 2;
-  background: var(--placeholder);
+  display: block;
+  position: relative;
+  z-index: 0;
+  width: 122%;
+  height: 100%;
+  margin-left: -22%;
+  object-fit: cover;
 }
 
 /* Contact */
