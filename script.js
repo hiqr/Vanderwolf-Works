@@ -29,10 +29,25 @@ const artworkImages = [
   "images/characters2.jpg",
   "images/characters20.jpg",
   "images/characters3.jpg",
-  "images/characters4.jpg"
+  "images/characters4.jpg",
+  "images/characters5.jpg",
+  "images/characters6.jpg",
+  "images/characters7.jpg",
+  "images/characters8.jpg",
+  "images/characters9.jpg",
+  "images/charactersmultiple.jpg",
+  "images/environment%20comm.jpg",
+  "images/environment%20comm2.jpg",
+  "images/espurr.jpg",
+  "images/p4.jpg",
+  "images/portrait.jpg",
+  "images/sun%20moon.jpg",
+  "images/traditionalcharacter.jpg"
 ];
 
-for (let index = sampleCards.length; index < artworkImages.length; index++) {
+const galleryCardCount = 40;
+
+for (let index = sampleCards.length; index < galleryCardCount; index++) {
 gallery.appendChild(
 sampleCards[index % sampleCards.length].cloneNode(true)
 );
@@ -42,7 +57,7 @@ const cards =
 gallery.querySelectorAll(".art-card");
 
 cards.forEach((card, index) => {
-card.querySelector(".image").src = artworkImages[index];
+card.querySelector(".image").src = artworkImages[index % artworkImages.length];
 });
 
 const searchInput =
@@ -51,7 +66,7 @@ document.getElementById("searchInput");
 const showMoreButton =
 document.querySelector(".show-more");
 
-let visibleCardCount = 10;
+let visibleCardCount = 20;
 
 document
 .querySelectorAll(".filter-btn")

@@ -77,6 +77,14 @@ header {
 .hero-left {
   min-height: inherit;
   background: #fff;
+  display: grid;
+  place-items: center;
+}
+
+.hero-logo {
+  max-width: 80%;
+  max-height: 85%;
+  object-fit: contain;
 }
 
 .hero-right {
