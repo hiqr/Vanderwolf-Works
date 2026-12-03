@@ -9,7 +9,30 @@ document.getElementById("gallery");
 const sampleCards =
 [...gallery.querySelectorAll(".art-card")];
 
-for (let index = sampleCards.length; index < 20; index++) {
+const artworkImages = [
+  "images/character.jpg",
+  "images/character1.jpg",
+  "images/character10.jpg",
+  "images/character11.jpg",
+  "images/character2.jpg",
+  "images/character5.jpg",
+  "images/character6.jpg",
+  "images/character9.jpg",
+  "images/characters1.jpg",
+  "images/characters10.jpg",
+  "images/characters11.jpg",
+  "images/characters12.jpg",
+  "images/characters14.jpg",
+  "images/characters15.jpg",
+  "images/characters17.jpg",
+  "images/characters19.jpg",
+  "images/characters2.jpg",
+  "images/characters20.jpg",
+  "images/characters3.jpg",
+  "images/characters4.jpg"
+];
+
+for (let index = sampleCards.length; index < artworkImages.length; index++) {
 gallery.appendChild(
 sampleCards[index % sampleCards.length].cloneNode(true)
 );
@@ -17,6 +40,10 @@ sampleCards[index % sampleCards.length].cloneNode(true)
 
 const cards =
 gallery.querySelectorAll(".art-card");
+
+cards.forEach((card, index) => {
+card.querySelector(".image").src = artworkImages[index];
+});
 
 const searchInput =
 document.getElementById("searchInput");
