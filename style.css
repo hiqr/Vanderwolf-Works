@@ -401,8 +401,11 @@ header {
   grid-column: 2;
   grid-row: 1 / span 2;
   display: block;
-  width: 100%;
+  position: relative;
+  z-index: 0;
+  width: 122%;
   height: 100%;
+  margin-left: -22%;
   object-fit: cover;
 }
 
