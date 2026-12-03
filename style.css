@@ -318,19 +318,21 @@ header {
 
 /* Commission pricing banner */
 .pricing {
-  min-height: 288px;
+  height: clamp(320px, 30vw, 420px);
   display: grid;
   grid-template-columns: 56% 44%;
+  grid-template-rows: 65% 35%;
   background: var(--placeholder);
 }
 
 .pricing-left {
+  grid-column: 1;
+  grid-row: 1;
   position: relative;
   z-index: 1;
-  min-height: 288px;
   padding: 15px 7% 0 8%;
   background: var(--red);
-  clip-path: polygon(0 0, 100% 0, 83% 65%, 0 65%);
+  clip-path: polygon(0 0, 100% 0, 83% 100%, 0 100%);
 }
 
 .pricing-left h2 {
@@ -350,13 +352,14 @@ header {
   white-space: nowrap;
 }
 
-.pricing-left a {
-  position: absolute;
-  top: 66%;
-  left: 0;
-  width: 83%;
-  min-height: 34%;
-  padding: 18px 0 0 8%;
+.pricing-link {
+  grid-column: 1;
+  grid-row: 2;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: clamp(10px, 2vw, 18px);
+  padding: 0 8%;
   background: var(--black);
   color: #eee;
   text-decoration: none;
@@ -364,8 +367,28 @@ header {
   white-space: nowrap;
 }
 
+.pricing-arrow {
+  position: relative;
+  flex: 0 0 clamp(40px, 6vw, 80px);
+  height: 2px;
+  background: currentColor;
+}
+
+.pricing-arrow::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 1px;
+  width: 9px;
+  height: 9px;
+  border-top: 2px solid currentColor;
+  border-right: 2px solid currentColor;
+  transform: translateY(-50%) rotate(45deg);
+}
+
 .pricing-right {
-  min-height: 288px;
+  grid-column: 2;
+  grid-row: 1 / span 2;
   background: var(--placeholder);
 }
 
@@ -496,17 +519,12 @@ footer {
     font-size: clamp(14px, 3.7vw, 18px);
   }
 
-  .pricing,
-  .pricing-right {
-    min-height: 230px;
-  }
-
   .pricing {
     grid-template-columns: 56% 44%;
+    height: 300px;
   }
 
   .pricing-left {
-    min-height: 230px;
     padding-top: 13px;
   }
 
@@ -516,10 +534,6 @@ footer {
 
   .pricing-left p {
     font-size: clamp(15px, 3.6vw, 20px);
-  }
-
-  .pricing-left a {
-    padding-top: 14px;
   }
 
   .contact-banner {
