@@ -56,6 +56,8 @@ sampleCards[index % sampleCards.length].cloneNode(true)
 const cards =
 gallery.querySelectorAll(".art-card");
 
+const sampleTagOptions = ["digital", "traditional", "paintings", "costumes"];
+
 cards.forEach((card, index) => {
 const imagePath = artworkImages[index % artworkImages.length];
 const category = imagePath.includes("environment") ? "environment" : "character";
@@ -64,14 +66,31 @@ const filterTag = category === "environment" ? "environments" : "characters";
 card.querySelector(".image").src = imagePath;
 card.querySelector("h3").textContent = category.toUpperCase();
 card.dataset.title = category;
-card.dataset.tags = filterTag;
 
 const tags = card.querySelector(".tags");
-const tag = document.createElement("span");
-tag.className = `tag ${filterTag}`;
-tag.textContent = category;
 tags.textContent = "";
+
+const categoryTag = document.createElement("span");
+categoryTag.className = `tag ${filterTag}`;
+categoryTag.textContent = category;
+tags.appendChild(categoryTag);
+
+const extraTags = [...sampleTagOptions];
+const extraTagCount = Math.random() < 0.5 ? 1 : 2;
+const cardTags = [filterTag];
+
+for (let tagIndex = 0; tagIndex < extraTagCount; tagIndex++) {
+const randomIndex = Math.floor(Math.random() * extraTags.length);
+const [extraTag] = extraTags.splice(randomIndex, 1);
+cardTags.push(extraTag);
+
+const tag = document.createElement("span");
+tag.className = `tag ${extraTag}`;
+tag.textContent = extraTag;
 tags.appendChild(tag);
+}
+
+card.dataset.tags = cardTags.join(" ");
 });
 
 const searchInput =
@@ -144,6 +163,11 @@ const text =
 searchInput.value
 .toLowerCase()
 .trim();
+
+searchInput.placeholder =
+searchInput.value.length > 0 || selectedFilters.size > 0
+? ""
+: "Search for title or use a tag";
 
 cards.forEach((card, index)=>{
 
