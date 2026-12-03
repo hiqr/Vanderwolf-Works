@@ -211,12 +211,14 @@ header {
   margin: 0 auto 10px;
   display: flex;
   align-items: center;
-  justify-content: center;
-  flex-wrap: wrap;
+  justify-content: flex-start;
+  flex-wrap: nowrap;
+  overflow-x: auto;
   gap: clamp(8px, 1.3vw, 16px);
 }
 
 .filter-btn {
+  flex: 0 0 auto;
   min-width: 0;
   padding: 4px 12px;
   border: 0;
@@ -310,6 +312,10 @@ header {
   cursor: pointer;
 }
 
+.show-more[hidden] {
+  display: none;
+}
+
 /* Commission pricing banner */
 .pricing {
   min-height: 288px;
@@ -381,7 +387,7 @@ header {
 
 .contact {
   min-height: 205px;
-  padding: 26px 6% 25px;
+  padding: 26px 0 25px 6%;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -523,11 +529,20 @@ footer {
 
   .contact {
     min-height: 180px;
-    padding: 22px 6%;
+    padding: 22px 0 22px 6%;
+  }
+
+  .contact-info {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .contact-info p {
+    overflow-wrap: anywhere;
   }
 
   .quote-btn {
-    min-width: 43%;
+    flex: 0 0 43%;
     font-size: 17px;
   }
 }
