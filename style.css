@@ -357,6 +357,7 @@ header {
   grid-row: 2;
   z-index: 1;
   display: flex;
+  width: 83%;
   align-items: center;
   gap: clamp(10px, 2vw, 18px);
   padding: 0 8%;

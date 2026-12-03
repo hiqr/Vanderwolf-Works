@@ -183,7 +183,7 @@ a { color: inherit; text-decoration: none; }
   position: absolute;
   top: calc(clamp(108px, 27vw, 220px) + clamp(8px, 2.2vw, 12px) - 8px);
   left: 0;
-  width: 56%;
+  width: calc(50.81% - clamp(3.67px, .84vw, 7.34px));
   min-height: clamp(105px, 27vw, 220px);
   padding-top: 12px;
   background: var(--black);
