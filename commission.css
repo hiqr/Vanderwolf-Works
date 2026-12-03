@@ -20,42 +20,36 @@ body {
 a { color: inherit; text-decoration: none; }
 
 .site-header {
-  height: clamp(42px, 8.8vw, 76px);
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 63%;
+  min-height: 60px;
+  padding: 18px 4.5% 12px 8%;
   background: var(--red);
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  padding: 0 3.2%;
-  position: relative;
   z-index: 2;
-}
-.brand-mark {
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: 42%;
-  height: 100%;
-  background: var(--white);
-  clip-path: polygon(0 0, 87% 0, 100% 100%, 0 100%);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 8% 100%);
 }
 .site-header nav {
   display: flex;
   align-items: center;
-  gap: clamp(12px, 2.5vw, 30px);
+  gap: clamp(14px, 3.4vw, 34px);
   position: relative;
   z-index: 1;
-  margin-left: auto;
-  padding-top: 8px;
+  margin-left: 0;
 }
 .site-header nav a {
-  font: 500 clamp(9px, 1.35vw, 13px) var(--display);
+  font: 500 clamp(12px, 2.2vw, 17px) var(--display);
   text-transform: uppercase;
   white-space: nowrap;
 }
 .header-social {
   position: absolute;
   top: 3px;
-  right: 3.2%;
+  right: 4.5%;
   font: 7px var(--mono);
   display: flex;
   gap: 5px;
@@ -63,33 +57,33 @@ a { color: inherit; text-decoration: none; }
 }
 
 .page-title {
-  min-height: clamp(112px, 25vw, 230px);
+  min-height: clamp(285px, 46vw, 430px);
   background: var(--black);
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  position: relative;
-  padding: 2.5% 11.5% 2.5% 4%;
+  display: grid;
+  grid-template-columns: 42% 58%;
 }
-.page-title::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: 42%;
-  height: 100%;
+.title-notch {
+  grid-column: 1;
+  grid-row: 1;
   background: var(--white);
-  clip-path: polygon(0 0, 87% 0, 100% 25%, 100% 100%, 0 100%);
 }
 .page-title h1 {
-  position: relative;
-  z-index: 1;
+  grid-column: 2;
+  grid-row: 1;
+  display: flex;
+  align-items: center;
+  height: 100%;
   margin: 0;
-  font: 700 clamp(25px, 5.5vw, 54px)/1.35 var(--display);
+  padding: clamp(105px, 18vw, 150px) 5% 35px 3%;
+  font: 700 clamp(29px, 6.2vw, 46px)/1.13 var(--display);
+  letter-spacing: .045em;
   text-transform: uppercase;
 }
 
-.commission-section { margin: 0 0 clamp(28px, 5vw, 58px); }
+.commission-section {
+  position: relative;
+  margin: 0 0 clamp(40px, 5vw, 72px);
+}
 .section-heading {
   height: clamp(108px, 27vw, 220px);
   display: flex;
@@ -155,9 +149,9 @@ a { color: inherit; text-decoration: none; }
 }
 .details li::before, .terms-columns li::before { content: "• "; }
 .sketch-grid + .details {
-  position: relative;
-  margin-top: calc(-2 * clamp(105px, 27vw, 220px) - clamp(7px, 1.6vw, 14px) - 8px);
-  margin-bottom: calc(clamp(105px, 27vw, 220px) + clamp(7px, 1.6vw, 14px) + 8px);
+  position: absolute;
+  top: calc(clamp(108px, 27vw, 220px) + clamp(8px, 2.2vw, 12px) - 8px);
+  left: 0;
   width: 50%;
   min-height: clamp(105px, 27vw, 220px);
   padding-top: 12px;
@@ -186,9 +180,9 @@ a { color: inherit; text-decoration: none; }
 .traditional-grid .sample-e { grid-column: 3; grid-row: 2; }
 .traditional-grid .sample-f { grid-column: 4; grid-row: 2; }
 .traditional-grid + .details {
-  position: relative;
-  margin-top: calc(-2 * clamp(105px, 27vw, 220px) - clamp(7px, 1.6vw, 14px) - 8px);
-  margin-bottom: calc(clamp(105px, 27vw, 220px) + clamp(7px, 1.6vw, 14px) + 8px);
+  position: absolute;
+  top: calc(clamp(108px, 27vw, 220px) + clamp(8px, 2.2vw, 12px) - 8px);
+  left: 0;
   width: 56%;
   min-height: clamp(105px, 27vw, 220px);
   padding-top: 12px;
@@ -273,24 +267,34 @@ footer > h2 {
 }
 
 @media (min-width: 900px) {
-  .site-header { height: 76px; }
-  .page-title { min-height: 230px; }
   .commission-section { max-width: 1500px; margin-left: auto; margin-right: auto; }
   .terms-section, footer { max-width: 1500px; margin-left: auto; margin-right: auto; }
 }
 @media (max-width: 520px) {
-  .site-header { padding-right: 2.5%; }
-  .site-header nav { gap: 12px; }
-  .header-social { right: 2.5%; font-size: 6px; }
-  .page-title { padding-right: 11%; }
+  .site-header {
+    width: 68%;
+    min-height: 48px;
+    padding: 13px 3% 9px 8%;
+  }
+  .site-header nav { gap: 10px; }
+  .site-header nav a { font-size: 10px; }
+  .header-social { right: 3%; font-size: 6px; }
+  .page-title {
+    min-height: 250px;
+    grid-template-columns: 40% 60%;
+  }
+  .page-title h1 {
+    padding: 82px 5% 35px;
+    font-size: clamp(23px, 6vw, 31px);
+  }
   .heading-copy { width: 67%; padding-left: 8.5%; }
   .heading-right .heading-copy { width: 67%; padding-left: 16%; }
   .terms-columns { gap: 10px; }
   .terms-columns h3 { padding: 11px 5%; font-size: clamp(13px, 3.5vw, 18px); }
 }
 @media (max-width: 360px) {
-  .site-header nav { gap: 8px; }
-  .site-header nav a { font-size: 8px; }
+  .site-header nav { gap: 7px; }
+  .site-header nav a { font-size: 9px; }
   .header-social { display: none; }
   .terms-title { width: 94%; }
   .terms-columns h3 { white-space: normal; min-height: 42px; }
