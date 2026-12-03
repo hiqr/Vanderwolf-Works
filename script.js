@@ -3,11 +3,28 @@ const selectedFilters = new Set();
 const container =
 document.getElementById("selectedFilters");
 
+const gallery =
+document.getElementById("gallery");
+
+const sampleCards =
+[...gallery.querySelectorAll(".art-card")];
+
+for (let index = sampleCards.length; index < 20; index++) {
+gallery.appendChild(
+sampleCards[index % sampleCards.length].cloneNode(true)
+);
+}
+
 const cards =
-document.querySelectorAll(".art-card");
+gallery.querySelectorAll(".art-card");
 
 const searchInput =
 document.getElementById("searchInput");
+
+const showMoreButton =
+document.querySelector(".show-more");
+
+let visibleCardCount = 10;
 
 document
 .querySelectorAll(".filter-btn")
@@ -72,7 +89,7 @@ searchInput.value
 .toLowerCase()
 .trim();
 
-cards.forEach(card=>{
+cards.forEach((card, index)=>{
 
 const title =
 card.dataset.title.toLowerCase();
@@ -89,7 +106,7 @@ selectedFilters.size === 0 ||
 .every(tag => tags.includes(tag));
 
 card.style.display =
-(matchesText && matchesFilter)
+(index < visibleCardCount && matchesText && matchesFilter)
 ? "block"
 : "none";
 
@@ -101,3 +118,11 @@ searchInput.addEventListener(
 "input",
 filterGallery
 );
+
+showMoreButton.addEventListener("click", () => {
+visibleCardCount = cards.length;
+showMoreButton.hidden = true;
+filterGallery();
+});
+
+filterGallery();

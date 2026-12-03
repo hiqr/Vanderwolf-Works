@@ -211,12 +211,14 @@ header {
   margin: 0 auto 10px;
   display: flex;
   align-items: center;
-  justify-content: center;
-  flex-wrap: wrap;
+  justify-content: flex-start;
+  flex-wrap: nowrap;
+  overflow: visible;
   gap: clamp(8px, 1.3vw, 16px);
 }
 
 .filter-btn {
+  flex: 0 0 auto;
   min-width: 0;
   padding: 4px 12px;
   border: 0;
@@ -242,10 +244,10 @@ header {
 
 /* Artwork cards */
 .gallery {
-  width: min(92%, 1100px);
+  width: min(94%, 1250px);
   margin: 26px auto 0;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
   column-gap: clamp(16px, 2.5vw, 30px);
   row-gap: 16px;
   align-items: start;
@@ -258,7 +260,7 @@ header {
 
 .image {
   width: 100%;
-  aspect-ratio: 1.67 / 1;
+  aspect-ratio: 1.58 / 1;
   border-radius: 12px;
   background: var(--placeholder);
 }
@@ -286,13 +288,13 @@ header {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 48px;
-  min-height: 18px;
-  padding: 2px 8px;
+  min-width: 40px;
+  min-height: 14px;
+  padding: 2px 6px;
   border-radius: 20px;
   overflow: hidden;
   color: #111;
-  font: 10px/1 'Roboto Mono', monospace;
+  font: 8px/1 'Roboto Mono', monospace;
   text-transform: lowercase;
   white-space: nowrap;
 }
@@ -310,21 +312,27 @@ header {
   cursor: pointer;
 }
 
+.show-more[hidden] {
+  display: none;
+}
+
 /* Commission pricing banner */
 .pricing {
-  min-height: 288px;
+  height: clamp(320px, 30vw, 420px);
   display: grid;
   grid-template-columns: 56% 44%;
+  grid-template-rows: 65% 35%;
   background: var(--placeholder);
 }
 
 .pricing-left {
+  grid-column: 1;
+  grid-row: 1;
   position: relative;
   z-index: 1;
-  min-height: 288px;
   padding: 15px 7% 0 8%;
   background: var(--red);
-  clip-path: polygon(0 0, 100% 0, 83% 65%, 0 65%);
+  clip-path: polygon(0 0, 100% 0, 83% 100%, 0 100%);
 }
 
 .pricing-left h2 {
@@ -344,13 +352,14 @@ header {
   white-space: nowrap;
 }
 
-.pricing-left a {
-  position: absolute;
-  top: 66%;
-  left: 0;
-  width: 83%;
-  min-height: 34%;
-  padding: 18px 0 0 8%;
+.pricing-link {
+  grid-column: 1;
+  grid-row: 2;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: clamp(10px, 2vw, 18px);
+  padding: 0 8%;
   background: var(--black);
   color: #eee;
   text-decoration: none;
@@ -358,8 +367,28 @@ header {
   white-space: nowrap;
 }
 
+.pricing-arrow {
+  position: relative;
+  flex: 0 0 clamp(40px, 6vw, 80px);
+  height: 2px;
+  background: currentColor;
+}
+
+.pricing-arrow::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 1px;
+  width: 9px;
+  height: 9px;
+  border-top: 2px solid currentColor;
+  border-right: 2px solid currentColor;
+  transform: translateY(-50%) rotate(45deg);
+}
+
 .pricing-right {
-  min-height: 288px;
+  grid-column: 2;
+  grid-row: 1 / span 2;
   background: var(--placeholder);
 }
 
@@ -381,7 +410,7 @@ header {
 
 .contact {
   min-height: 205px;
-  padding: 26px 6% 25px;
+  padding: 26px 0 25px 6%;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -467,16 +496,16 @@ footer {
 
   .filter-buttons {
     width: 96%;
-    gap: 5px;
+    gap: clamp(1px, .5vw, 3px);
   }
 
   .filter-btn {
-    padding: 4px 7px;
-    font-size: 8px;
+    padding: 3px clamp(2px, .7vw, 4px);
+    font-size: clamp(6px, 1.8vw, 8px);
   }
 
   .gallery {
-    width: 86%;
+    width: 92%;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     column-gap: 12px;
     row-gap: 13px;
@@ -490,17 +519,12 @@ footer {
     font-size: clamp(14px, 3.7vw, 18px);
   }
 
-  .pricing,
-  .pricing-right {
-    min-height: 230px;
-  }
-
   .pricing {
     grid-template-columns: 56% 44%;
+    height: 300px;
   }
 
   .pricing-left {
-    min-height: 230px;
     padding-top: 13px;
   }
 
@@ -512,10 +536,6 @@ footer {
     font-size: clamp(15px, 3.6vw, 20px);
   }
 
-  .pricing-left a {
-    padding-top: 14px;
-  }
-
   .contact-banner {
     min-height: 62px;
     font-size: clamp(16px, 4vw, 21px);
@@ -523,11 +543,20 @@ footer {
 
   .contact {
     min-height: 180px;
-    padding: 22px 6%;
+    padding: 22px 0 22px 6%;
+  }
+
+  .contact-info {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .contact-info p {
+    overflow-wrap: anywhere;
   }
 
   .quote-btn {
-    min-width: 43%;
+    flex: 0 0 43%;
     font-size: 17px;
   }
 }
@@ -542,12 +571,12 @@ footer {
   }
 
   .filter-btn {
-    padding-inline: 5px;
-    font-size: 7px;
+    padding-inline: 1px;
+    font-size: 6px;
   }
 
   .gallery {
-    width: 90%;
+    width: 94%;
     column-gap: 9px;
   }
 }
