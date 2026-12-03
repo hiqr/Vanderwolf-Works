@@ -65,7 +65,7 @@ a { color: inherit; text-decoration: none; }
 .title-notch {
   grid-column: 1;
   grid-row: 1;
-  background: var(--white);
+  background: url("images/character.jpg") center / cover no-repeat;
 }
 .page-title h1 {
   grid-column: 2;
@@ -92,6 +92,15 @@ a { color: inherit; text-decoration: none; }
   background: var(--gray);
   color: var(--white);
 }
+.heading-art {
+  position: absolute;
+  top: 0;
+  width: 33%;
+  height: 100%;
+  object-fit: cover;
+}
+.heading-art-left { left: 0; }
+.heading-art-right { right: 0; }
 .heading-left { justify-content: flex-start; }
 .heading-right { justify-content: flex-end; }
 .heading-copy {

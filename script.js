@@ -57,7 +57,21 @@ const cards =
 gallery.querySelectorAll(".art-card");
 
 cards.forEach((card, index) => {
-card.querySelector(".image").src = artworkImages[index % artworkImages.length];
+const imagePath = artworkImages[index % artworkImages.length];
+const category = imagePath.includes("environment") ? "environment" : "character";
+const filterTag = category === "environment" ? "environments" : "characters";
+
+card.querySelector(".image").src = imagePath;
+card.querySelector("h3").textContent = category.toUpperCase();
+card.dataset.title = category;
+card.dataset.tags = filterTag;
+
+const tags = card.querySelector(".tags");
+const tag = document.createElement("span");
+tag.className = `tag ${filterTag}`;
+tag.textContent = category;
+tags.textContent = "";
+tags.appendChild(tag);
 });
 
 const searchInput =
